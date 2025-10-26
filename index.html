@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantumXP – Check Transaction Official</title>
+    
+    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Orbitron (Headings) and Rajdhani (Body) --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Custom Styles for QuantumXP Theme --- */
+
+        /* 1. Font Configuration */
+        body {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* 2. Animated Background */
+        @keyframes subtle-glow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animated-bg {
+            background: linear-gradient(270deg, #000000, #1A1A1A, #0a0a0a, #000000);
+            background-size: 600% 600%;
+            animation: subtle-glow 15s ease infinite;
+        }
+
+        /* 3. Text Glow Effect */
+        .text-glow-gold {
+            text-shadow: 0 0 8px #FFD700, 0 0 12px #FFD700;
+        }
+        .text-glow-green { text-shadow: 0 0 8px #22c55e; }
+        .text-glow-yellow { text-shadow: 0 0 8px #eab308; }
+        .text-glow-red { text-shadow: 0 0 8px #ef4444; }
+        .text-glow-blue { text-shadow: 0 0 8px #3b82f6; } /* Added for new status */
+
+        /* 4. Button Glow Animation */
+        .btn-glow {
+            /* ลดความสว่างและความฟุ้งของแสงลง */
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.7), 0 0 15px rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-glow:hover {
+            /* ลดความสว่างของแสงตอน hover ลง */
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.9), 0 0 25px rgba(255, 215, 0, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        /* 5. Input Focus Glow */
+        .input-glow:focus {
+            border-color: #FFD700;
+            box-shadow: 0 0 10px #FFD700;
+            outline: none;
+        }
+        
+        /* 6. Card Glow */
+        .card-glow {
+           box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 5px rgba(255, 215, 0, 0.8);
+           border: 1px solid rgba(255, 215, 0, 0.7);
+        }
+
+        /* 7. Logo Fade-In Animation */
+        @keyframes fadeInGlow {
+            from { 
+                opacity: 0; 
+                text-shadow: 0 0 5px #FFD700;
+            }
+            to { 
+                opacity: 1; 
+                text-shadow: 0 0 15px #FFD700, 0 0 25px #FFD700;
+            }
+        }
+        .logo-animate {
+            animation: fadeInGlow 2.5s ease-out forwards;
+        }
+
+        /* 8. Simple Spinner */
+        .spinner {
+            border-top-color: #FFD700;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body class="animated-bg text-gray-200 min-h-screen flex flex-col items-center justify-between p-4 sm:p-6">
+
+    <!-- Main Container --><div class="w-full max-w-2xl flex-grow flex flex-col items-center">
+        
+        <!-- 1. Header & Logo --><header class="w-full text-center py-8 sm:py-12">
+            <h1 class="font-orbitron text-5xl sm:text-6xl font-extrabold text-qxp-gold logo-animate" style="color: #FFD700;">
+                QuantumXP
+            </h1>
+            <p class="font-rajdhani text-lg sm:text-xl text-gray-400 mt-2 opacity-0 logo-animate" style="animation-delay: 0.5s;">
+                Welcome to QuantumXP Official Transaction Checker
+            </p>
+        </header>
+
+        <!-- 2. Main Content: Checker --><main id="form-container" class="w-full max-w-md bg-qxp-dark/80 backdrop-blur-sm p-6 sm:p-8 rounded-lg border border-gray-700/50 shadow-2xl" style="background-color: #1A1A1A;">
+            
+            <h2 class="font-orbitron text-2xl sm:text-3xl font-bold text-center text-white mb-2">Check Transaction</h2>
+            <p class="font-rajdhani text-base text-gray-400 text-center mb-6">ตรวจสอบสถานะธุรกรรมทางการ</p>
+            
+            <!-- Form --><form id="transaction-form" class="space-y-6">
+                <div>
+                    <label for="transaction-id" class="block text-sm font-medium text-qxp-gold mb-2" style="color: #FFD700;">
+                        รหัสธุรกรรม (Transaction ID)
+                    </label>
+                    <input 
+                        type="text" 
+                        id="transaction-id" 
+                        name="transaction-id"
+                        placeholder="กรอกรหัสธุรกรรมของคุณที่นี่..."
+                        class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-md text-white
+                               placeholder-gray-500 transition duration-300 input-glow
+                               font-rajdhani text-lg"
+                        required
+                    >
+                </div>
+                
+                <button 
+                    type="submit"
+                    class="w-full py-3 px-6 rounded-md font-orbitron text-lg font-bold text-black bg-qxp-gold
+                           btn-glow transition duration-300 ease-in-out
+                           flex items-center justify-center space-x-2"
+                    style="background-color: #FFD700;"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <span>ตรวจสอบสถานะ</span>
+                </button>
+            </form>
+
+            <!-- Divider --><div class="my-6 border-t border-gray-700/50"></div>
+
+            <!-- Contact Buttons --><div class="space-y-4 text-center">
+                <p class="font-rajdhani text-sm text-gray-400">มีปัญหาในการตรวจสอบ? ติดต่อเรา</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://www.facebook.com/share/1FHkWP1VRv/" 
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="flex-1 py-2 px-4 rounded-md font-orbitron text-sm font-bold text-white
+                              bg-blue-600 border border-blue-600 transition duration-300 ease-in-out
+                              hover:bg-blue-700 hover:shadow-md
+                              flex items-center justify-center space-x-2">
+                        <!-- Facebook SVG Icon -->
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path></svg>
+                        <span>ติดต่อ</span>
+                    </a>
+                    <a href="https://lin.ee/PTqAWc3" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="flex-1 flex items-center justify-center">
+                        <img src="https://scdn.line-apps.com/n/line_add_friends/btn/th.png" alt="เพิ่มเพื่อน" height="36" border="0">
+                    </a>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- 3. Results Area --><div id="results-container" class="w-full max-w-md mt-8">
+            
+            <!-- Loading Spinner --><div id="loading-spinner" class="hidden text-center py-4">
+                <div class="spinner h-12 w-12 border-4 border-gray-700 rounded-full mx-auto"></div>
+                <p class="font-rajdhani text-lg text-qxp-gold mt-4" style="color: #FFD700;">กำลังค้นหาข้อมูล...</p>
+            </div>
+
+            <!-- Error Message --><div id="error-message" class="hidden p-4 bg-red-900/50 border border-red-700 rounded-md text-center">
+                <p class="font-rajdhani text-lg font-bold text-red-300"></p>
+            </div>
+
+            <!-- Success Card View --><div id="success-card" class="hidden bg-qxp-dark/90 backdrop-blur-md rounded-lg card-glow overflow-hidden" style="background-color: #1A1A1A;">
+                <div class="p-6">
+                    <h3 class="font-orbitron text-2xl font-bold text-qxp-gold mb-6 text-center text-glow-gold" style="color: #FFD700;">
+                        Transaction Found
+                    </h3>
+                    
+                    <div class="space-y-4 font-rajdhani text-lg">
+                        
+                        <!-- Status --><div class="flex justify-between items-center bg-black/30 p-4 rounded-md">
+                            <span class="text-gray-400 font-medium">สถานะ (Status):</span>
+                            <span id="card-status" class="font-bold text-xl"></span>
+                        </div>
+
+                        <!-- Transaction ID --><div class="flex justify-between items-center p-3">
+                            <span class="text-gray-400 font-medium">Transaction ID:</span>
+                            <span id="card-id" class="font-bold text-white"></span>
+                        </div>
+
+                        <!-- Timestamp --><div class="flex justify-between items-center p-3">
+                            <span class="text-gray-400 font-medium">วันที่ทำรายการ:</span>
+                            <span id="card-timestamp" class="font-bold text-white"></span>
+                        </div>
+
+                        <!-- Item Name --><div class="flex justify-between items-center p-3">
+                            <span class="text-gray-400 font-medium">รายการ:</span>
+                            <span id="card-item" class="font-bold text-white"></span>
+                        </div>
+
+                        <!-- Amount --><div class="flex justify-between items-center p-3">
+                            <span class="text-gray-400 font-medium">จำนวนเงิน:</span>
+                            <span id="card-amount" class="font-bold text-white"></span>
+                        </div>
+
+                        <!-- User --><div class="flex justify-between items-center p-3">
+                            <span class="text-gray-400 font-medium">ผู้ใช้งาน:</span>
+                            <span id="card-user" class="font-bold text-white"></span>
+                        </div>
+                        
+                    </div>
+
+                    <!-- Check Another Button --><div class="mt-8 text-center">
+                        <button 
+                            id="check-another-btn"
+                            type="button"
+                            class="py-2 px-6 rounded-md font-orbitron text-base font-bold text-qxp-gold bg-gray-800
+                                   border border-qxp-gold transition duration-300 ease-in-out
+                                   hover:bg-qxp-gold hover:text-black hover:shadow-lg"
+                            style="border-color: #FFD700; color: #FFD700;"
+                        >
+                            ตรวจสอบรหัสอื่น
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 4. Footer --><footer class="w-full text-center py-6 mt-12">
+        <p class="font-rajdhani text-sm text-gray-500">
+            © 2025 QXP Systems – Powered by QuantumXP Payment Network
+        </p>
+    </footer>
+
+    <!-- JavaScript Logic --><script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Google Sheet Configuration ---
+            const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1-_no6rjWbyypOnxn7ZpSNyoYCiW5-DvEGo0LT-OazrE/gviz/tq?tqx=out:json';
+            const SHEET_NAME = 'Transactions';
+
+            // --- DOM Elements ---
+            const form = document.getElementById('transaction-form');
+            const input = document.getElementById('transaction-id');
+            const loadingSpinner = document.getElementById('loading-spinner');
+            const errorMessage = document.getElementById('error-message');
+            const errorText = errorMessage.querySelector('p');
+            const successCard = document.getElementById('success-card');
+            const formContainer = document.getElementById('form-container'); // Added
+            const checkAnotherBtn = document.getElementById('check-another-btn'); // Added
+
+            // Card Fields
+            const cardId = document.getElementById('card-id');
+            const cardStatus = document.getElementById('card-status');
+            const cardTimestamp = document.getElementById('card-timestamp');
+            const cardItem = document.getElementById('card-item');
+            const cardAmount = document.getElementById('card-amount');
+            const cardUser = document.getElementById('card-user');
+
+            // --- Form Submit Event Handler ---
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const transactionId = input.value.trim();
+                
+                if (!transactionId) {
+                    displayError('กรุณากรอกรหัสธุรกรรม');
+                    return;
+                }
+
+                // --- UI State: Loading ---
+                formContainer.classList.add('hidden'); // Hide form
+                displayLoading(true);
+                displayError(null);
+                displaySuccess(null);
+
+                // --- Build Google Sheet Query ---
+                // We assume the 'ID' column is Column A
+                const query = `SELECT * WHERE A = '${transactionId}'`;
+                const encodedQuery = encodeURIComponent(query);
+                const fullUrl = `${SHEET_URL}&sheet=${SHEET_NAME}&tq=${encodedQuery}`;
+
+                try {
+                    const response = await fetch(fullUrl);
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    
+                    let responseText = await response.text();
+                    
+                    // Clean the JSONP wrapper from Google's response
+                    // It starts with 'google.visualization.Query.setResponse(' and ends with ');'
+                    const jsonString = responseText.substring(47, responseText.length - 2);
+                    const data = JSON.parse(jsonString);
+
+                    if (data.table.rows.length > 0) {
+                        // --- Data Found ---
+                        const row = data.table.rows[0].c;
+                        
+                        // Extract data based on NEW column order (from screenshot):
+                        // A: ID (row[0])         -> Mapped to ID
+                        // B: Timestamp (row[1]) -> Mapped to Timestamp
+                        // C: Name (row[2])       -> Mapped to User
+                        // D: Email (row[3])      -> (Not used in card)
+                        // E: Amount (row[4])     -> (Not used in card)
+                        // F: Fee (row[5])        -> (Not used in card)
+                        // G: Total (row[6])      -> Mapped to Amount
+                        // H: Method (row[7])     -> Mapped to Item
+                        // I: Status (row[8])     -> Mapped to Status
+                        
+                        const transactionData = {
+                            id: row[0]?.v || 'N/A',
+                            timestamp: row[1]?.f || row[1]?.v || 'N/A', // Use formatted value 'f' if available
+                            amount: row[6]?.f || row[6]?.v || 'N/A',   // Changed to row[6] (Total)
+                            item: row[7]?.v || 'N/A',                   // Changed to row[7] (Method)
+                            status: row[8]?.v || 'N/A',                 // Changed to row[8] (Status)
+                            user: row[2]?.v || 'N/A'                    // Changed to row[2] (Name)
+                        };
+                        
+                        displaySuccess(transactionData);
+
+                    } else {
+                        // --- No Data Found ---
+                        displayError('ไม่พบข้อมูลธุรกรรม กรุณาตรวจสอบรหัสอีกครั้ง');
+                    }
+
+                } catch (error) {
+                    console.error('Error fetching data:', error);
+                    displayError('เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง');
+                } finally {
+                    // --- UI State: Done Loading ---
+                    displayLoading(false);
+                }
+            });
+
+            // --- UI Helper Functions ---
+
+            function displayLoading(isLoading) {
+                loadingSpinner.classList.toggle('hidden', !isLoading);
+            }
+
+            function displayError(message) {
+                if (message) {
+                    errorText.textContent = message;
+                    errorMessage.classList.remove('hidden');
+                    formContainer.classList.remove('hidden'); // Show form again on error
+                } else {
+                    errorMessage.classList.add('hidden');
+                }
+            }
+
+            function displaySuccess(data) {
+                if (data) {
+                    // Populate card fields
+                    cardId.textContent = data.id;
+                    cardTimestamp.textContent = data.timestamp;
+                    cardItem.textContent = data.item;
+                    cardAmount.textContent = data.amount;
+                    cardUser.textContent = data.user;
+                    
+                    // --- Handle Status Styling and Translation (Thai) ---
+                    let statusText = data.status; // Original status
+                    let statusClass = 'text-gray-400';
+                    let statusGlow = '';
+
+                    // Translate status based on expected values (from sheet and common values)
+                    if (data.status === 'approved' || data.status === 'Completed') {
+                        statusText = 'อนุมัติแล้ว';
+                        statusClass = 'text-green-400';
+                        statusGlow = 'text-glow-green';
+                    } else if (data.status === 'Pending') {
+                        statusText = 'กำลังดำเนินการ';
+                        statusClass = 'text-yellow-400';
+                        statusGlow = 'text-glow-yellow';
+                    } else if (data.status === 'รอส่งลิ้งค์') { // New status from screenshot
+                        statusText = 'รอส่งลิ้งค์'; // Keep original Thai text
+                        statusClass = 'text-blue-400'; // Use blue for this "waiting" state
+                        statusGlow = 'text-glow-blue';
+                    } else if (data.status === 'rejected' || data.status === 'Failed') {
+                        statusText = 'ถูกปฏิเสธ';
+                        statusClass = 'text-red-400';
+                        statusGlow = 'text-glow-red';
+                    }
+                    // If no match, it will display the original status text with default gray color
+
+                    cardStatus.textContent = statusText;
+                    cardStatus.className = `font-bold text-xl ${statusClass} ${statusGlow}`; // Apply new classes
+                    
+                    successCard.classList.remove('hidden');
+                } else {
+                    successCard.classList.add('hidden');
+                }
+            }
+
+            // --- "Check Another" Button Event ---
+            checkAnotherBtn.addEventListener('click', () => {
+                successCard.classList.add('hidden');
+                displayError(null); // Clear any old errors
+                formContainer.classList.remove('hidden'); // Show form
+                input.value = ''; // Clear input
+                input.focus(); // Focus input
+            });
+
+            // Tailwind Config (to use custom fonts)
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            orbitron: ['Orbitron', 'sans-serif'],
+                            rajdhani: ['Rajdhani', 'sans-serif'],
+                        },
+                        colors: {
+                            'qxp-gold': '#FFD700',
+                            'qxp-dark': '#1A1A1A',
+                        }
+                    }
+                }
+            };
+
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
